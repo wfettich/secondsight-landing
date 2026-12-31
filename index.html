@@ -243,6 +243,8 @@
 <footer class="site">
   <div class="wrap">
     <span data-i18n="footer.text"></span>
+    · <a data-i18n="footer.privacy" data-page-link="privacy" href="https://airavata.ro/secondsight/privacy.html"></a>
+    · <a data-i18n="footer.support" data-page-link="support" href="https://airavata.ro/secondsight/support.html"></a>
   </div>
 </footer>
 
@@ -307,7 +309,7 @@ const I18N = {
       body: "Take the one-minute survey. It's optional, and your answers directly shape what gets built next — and what doesn't.",
       button: "Take the survey"
     },
-    footer: { text: "© SecondSight" }
+    footer: { text: "© SecondSight", privacy: "Privacy policy", support: "Help & support" }
   },
   ro: {
     hero: {
@@ -363,7 +365,7 @@ const I18N = {
       body: "Completează sondajul de un minut. Este opțional, iar răspunsurile tale influențează direct ce construim în continuare — și ce nu.",
       button: "Completează sondajul"
     },
-    footer: { text: "© SecondSight" }
+    footer: { text: "© SecondSight", privacy: "Politica de confidențialitate", support: "Ajutor și asistență" }
   }
 };
 
@@ -387,6 +389,10 @@ function render(lang) {
     let val = dict;
     for (const p of path) val = val && val[p];
     if (typeof val === "string") el.placeholder = val;
+  });
+
+  document.querySelectorAll("[data-page-link]").forEach(el => {
+    el.href = "https://airavata.ro/secondsight/" + el.dataset.pageLink + (lang === "ro" ? "-ro" : "") + ".html";
   });
 
   document.querySelectorAll("[data-survey-link]").forEach(el => {
